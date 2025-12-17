@@ -1,0 +1,103 @@
+/* src/Estilos/FeaturesSection.css */
+
+/* Estilos para el contenedor de la sección de características */
+.feature-container {
+    background-color: var(--color-dark-card); /* Fondo para que destaque del fondo principal (globals.css) */
+    /* Asegura que el contenido del section-container esté centrado */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Contenedor para la grilla de tarjetas */
+.card-grid {
+    display: grid;
+    /* Grilla adaptable: 3 columnas, pero si no caben, se adaptan a 300px min */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: var(--spacing-lg); /* Espacio entre tarjetas */
+    margin-bottom: var(--spacing-xl);
+    width: 100%; /* Ocupa el 100% del section-container */
+    max-width: 1200px; /* Igual que el section-container */
+}
+
+/* Estilos de la tarjeta individual */
+.feature-card {
+    background-color: var(--color-dark-bg); /* Fondo más oscuro para la tarjeta */
+    border-radius: 10px;
+    padding: var(--spacing-lg);
+    border: 1px solid var(--color-dark-card);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px); /* Efecto de elevación al pasar el mouse */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    border-color: var(--color-primary); /* Resalta con el color primario */
+}
+
+/* Estilo para el "icono" (círculo verde, que ahora contiene el icono SVG) */
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background-color: var(--color-primary); /* Fondo del icono */
+    border-radius: 50%; /* Forma de círculo */
+    margin: 0 auto var(--spacing-md) auto; /* Centrar y espaciar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Nueva propiedad para el icono de Font Awesome */
+    color: var(--color-dark-bg); /* Color del icono (negro) */
+    font-size: 1.5rem; /* Tamaño del icono */
+}
+
+/* BLOQUE DE EMOJIS ELIMINADO - Ya no es necesario */
+
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-light); /* Título blanco */
+    margin-bottom: var(--spacing-sm);
+}
+
+.card-description {
+    font-size: 1rem;
+    color: var(--color-text-gray); /* Descripción gris */
+}
+
+/* Estilo del botón CTA al final de la sección */
+.cta-button {
+    background-color: var(--color-primary); /* Fondo verde lima */
+    color: var(--color-dark-bg); /* Texto oscuro */
+    padding: var(--spacing-sm) var(--spacing-xl);
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-top: var(--spacing-xl);
+    display: inline-block;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--color-text-light);
+    color: var(--color-primary);
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+    }
+    .feature-card {
+        padding: var(--spacing-md);
+    }
+    .cta-button {
+        width: 90%;
+        max-width: 350px;
+        font-size: 1.1rem;
+    }
+}

@@ -1,0 +1,88 @@
+/* src/Estilos/Header.css */
+.header-container {
+    background-color: var(--color-dark-bg); /* Fondo oscuro */
+    color: var(--color-text-light); /* Texto blanco */
+    display: flex;
+    justify-content: space-between; /* Espacia logo, menú y botón */
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-lg); /* Espaciado interno */
+    border-bottom: 2px solid var(--color-primary); /* Borde inferior verde */
+    position: sticky; /* Fija el encabezado */
+    top: 0;
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+    max-width: 100%; /* Asegura que no desborde */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800; /* Más negrita */
+    color: var(--color-primary); /* Color verde lima */
+    letter-spacing: 0.05em; /* Espaciado entre letras */
+}
+
+.nav-menu ul {
+    list-style: none; /* Quita los puntos de la lista */
+    display: flex;
+    gap: var(--spacing-md); /* Espacio entre los elementos del menú */
+}
+
+.nav-menu li a {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: var(--spacing-xs) var(--spacing-sm); /* Área clicable más grande */
+    transition: color 0.3s ease; /* Transición suave de color */
+}
+
+.nav-menu li a:hover {
+    color: var(--color-primary); /* Cambia a verde al pasar el mouse */
+}
+
+.login-button {
+    background-color: var(--color-primary); /* Fondo verde lima */
+    color: var(--color-dark-bg); /* Texto oscuro */
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 5px; /* Bordes ligeramente redondeados */
+    font-weight: 700;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.login-button:hover {
+    background-color: var(--color-text-light); /* Fondo blanco al pasar el mouse */
+    color: var(--color-primary); /* Texto verde lima */
+}
+
+/* Responsividad para Header */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column; /* Apila los elementos en pantallas pequeñas */
+        padding: var(--spacing-sm);
+    }
+    .nav-menu ul {
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-sm);
+        margin-bottom: var(--spacing-sm);
+    }
+    .logo {
+        font-size: 1.25rem;
+    }
+    .login-button {
+        padding: var(--spacing-xs) var(--spacing-md);
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-container {
+        padding: var(--spacing-xs);
+    }
+    .nav-menu ul {
+        flex-wrap: wrap; /* Permite que los elementos del menú salten de línea */
+        justify-content: center;
+        font-size: 0.9rem;
+        gap: var(--spacing-xs);
+    }
+    .login-button {
+        width: 100%; /* Botón de login ocupa todo el ancho */
+        max-width: 150px; /* Para que no sea demasiado grande */
+    }
+}

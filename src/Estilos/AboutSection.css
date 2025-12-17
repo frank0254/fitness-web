@@ -1,0 +1,136 @@
+/* src/Estilos/AboutSection.css */
+
+.about-section-container {
+    /* Usaremos el mismo fondo oscuro del body, solo añadimos padding */
+    padding: var(--spacing-xxl) 0;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Columna de texto más ancha */
+    gap: var(--spacing-xxl);
+    max-width: var(--max-content-width);
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+    align-items: center; /* Centrar verticalmente el contenido */
+}
+
+/* Columna de Imagen y CTA */
+.about-image-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.about-coach-photo {
+    width: 100%;
+    max-width: 300px; /* Tamaño máximo para la foto */
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--color-primary);
+    margin-bottom: var(--spacing-xl);
+}
+
+.coach-cta-box {
+    background-color: var(--color-dark-card);
+    padding: var(--spacing-lg);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 300px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.coach-cta-box h3 {
+    color: var(--color-primary);
+    font-size: 1.3rem;
+    margin-bottom: var(--spacing-xs);
+}
+.coach-cta-box p {
+    color: var(--color-text-gray);
+    margin-bottom: var(--spacing-md);
+}
+
+.about-cta-button {
+    /* Estilo del botón CTA (verde lima) */
+    font-size: 1rem;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    width: 100%;
+}
+
+
+/* Columna de Texto y Filosofía */
+.about-text-column {
+    text-align: left;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.about-subtitle {
+    color: var(--color-primary);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+}
+
+.about-main-text {
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Estilos de las 3 tarjetas de Filosofía */
+.philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.philosophy-card {
+    background-color: var(--color-dark-card);
+    padding: var(--spacing-md);
+    border-radius: 5px;
+    border-left: 3px solid var(--color-primary); /* Borde de color */
+}
+
+.philosophy-card h4 {
+    color: var(--color-text-light);
+    margin-top: var(--spacing-xs);
+    font-size: 1rem;
+}
+
+.philosophy-card p {
+    color: var(--color-text-gray);
+    font-size: 0.9rem;
+}
+
+.philosophy-card .card-icon {
+    color: var(--color-primary);
+    font-size: 1.5rem;
+}
+
+
+/* Responsividad */
+@media (max-width: 992px) {
+    .about-grid {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+        gap: var(--spacing-xl);
+    }
+    .about-image-column {
+        order: 2; /* Mueve la imagen debajo del texto en móvil */
+    }
+    .about-text-column {
+        order: 1;
+        text-align: center; /* Centrar texto en móvil */
+    }
+    .text-left {
+        text-align: center;
+    }
+    .philosophy-grid {
+        grid-template-columns: 1fr; /* Una tarjeta por fila en móvil */
+    }
+}

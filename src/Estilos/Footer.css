@@ -1,0 +1,104 @@
+/* src/Estilos/Footer.css */
+
+.main-footer {
+    background-color: var(--color-dark-bg); /* Fondo oscuro principal */
+    color: var(--color-text-gray);
+    padding-top: var(--spacing-xxl);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr; /* Tres columnas: la primera es más ancha */
+    gap: var(--spacing-xl);
+    padding-bottom: var(--spacing-xxl);
+}
+
+.footer-logo {
+    color: var(--color-primary); /* Logo en verde lima */
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-text {
+    font-size: 0.95rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Estilos de las columnas de enlaces */
+.links-column h4 {
+    color: var(--color-text-light); /* Títulos de columna blancos */
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+}
+
+.links-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.links-column li {
+    margin-bottom: var(--spacing-xs);
+}
+
+.links-column a {
+    color: var(--color-text-gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.links-column a:hover {
+    color: var(--color-primary); /* Efecto hover verde lima */
+}
+
+/* Estilos de Redes Sociales */
+.social-links {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.social-icon {
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: var(--color-text-light);
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.social-icon:hover {
+    color: var(--color-primary);
+    transform: scale(1.1);
+}
+
+/* Parte inferior del footer */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    padding: var(--spacing-md) 0;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+        text-align: center;
+    }
+
+    .brand-info {
+        order: 3; /* Mueve la info de la marca al final */
+        margin-top: var(--spacing-lg);
+    }
+
+    .social-links {
+        justify-content: center; /* Centra los iconos sociales */
+        margin-top: var(--spacing-md);
+    }
+
+    .links-column ul {
+        text-align: center;
+    }
+}

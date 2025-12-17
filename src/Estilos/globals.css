@@ -1,0 +1,108 @@
+/* src/Estilos/globals.css */
+
+/* Variables de CSS para colores y tamaños */
+:root {
+    --color-primary: #B32400; /* Verde lima */
+    --color-dark-bg: #1A1A1A; /* Fondo oscuro */
+    --color-dark-card: #2A2A2A; /* Fondo de tarjetas */
+    --color-text-light: #FFFFFF; /* Blanco */
+    --color-text-gray: #B0B0B0; /* Gris claro para texto secundario */
+
+    --font-family-sans: 'Poppins', sans-serif;
+
+    --spacing-xs: 0.5rem;   /* 8px */
+    --spacing-sm: 1rem;    /* 16px */
+    --spacing-md: 1.5rem;  /* 24px */
+    --spacing-lg: 2rem;    /* 32px */
+    --spacing-xl: 3rem;    /* 48px */
+    --spacing-xxl: 4rem;   /* 64px */
+}
+
+/* Reseteo básico y estilos generales */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Estilos del cuerpo ya en index.css */
+
+/* Estilos para enlaces */
+a {
+    color: inherit; /* Hereda el color del padre */
+    text-decoration: none; /* Quita el subrayado */
+}
+
+/* Estilos para botones */
+button {
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
+    color: inherit;
+    padding: 0;
+}
+
+/* Estilos para contenedores de sección */
+.section-container {
+    max-width: 1200px; /* Ancho máximo del contenido */
+    margin: 0 auto; /* Centrar el contenido */
+    padding: var(--spacing-xxl) var(--spacing-sm); /* Espaciado vertical y horizontal */
+    text-align: center; /* Centrar texto por defecto en secciones */
+}
+
+/* Estilos para títulos de sección */
+.section-title {
+    font-size: 2.5rem; /* Tamaño de título grande */
+    font-weight: 700;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-xl);
+}
+.section-subtitle {
+    font-size: 1.125rem; /* Tamaño de subtítulo */
+    color: var(--color-text-gray);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Clases de utilidad para centrado y flexbox */
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.flex-col {
+    display: flex;
+    flex-direction: column;
+}
+.flex-row {
+    display: flex;
+    flex-direction: row;
+}
+
+/* Responsividad básica para el tamaño de fuente */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2rem;
+    }
+}
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 1.75rem;
+    }
+    .section-container {
+        padding: var(--spacing-xl) var(--spacing-sm);
+    }
+
+    /* ... (resto de globals.css) ... */
+
+/* Clase para el contenedor principal de la aplicación */
+.app-main-content {
+    width: 100%;
+    max-width: 100vw; /* Asegura que no haya scroll horizontal no deseado */
+    overflow-x: hidden; /* Oculta cualquier desbordamiento horizontal */
+}
+}

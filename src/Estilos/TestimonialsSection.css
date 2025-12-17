@@ -1,0 +1,68 @@
+/* src/Estilos/TestimonialsSection.css */
+
+.testimonial-container {
+    /* No necesitamos fondo aquí, usamos el fondo oscuro del body */
+    padding-top: var(--spacing-xxl);
+    padding-bottom: var(--spacing-xxl);
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-xl);
+    text-align: left; /* El contenido interno de las tarjetas estará alineado a la izquierda */
+}
+
+.testimonial-card {
+    background-color: var(--color-dark-card); /* Fondo más oscuro para la tarjeta */
+    border-radius: 10px;
+    padding: var(--spacing-xl);
+    border: 1px solid var(--color-text-light); /* Borde blanco sutil */
+    transition: border-color 0.3s ease;
+}
+
+.testimonial-card:hover {
+    border-color: var(--color-primary); /* Resaltar con verde lima al pasar el mouse */
+}
+
+.testimonial-quote {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin-bottom: var(--spacing-lg);
+    font-style: italic;
+}
+
+.client-info {
+    display: flex;
+    align-items: center;
+    margin-top: var(--spacing-md);
+}
+
+.client-photo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%; /* Hace la foto circular */
+    object-fit: cover; /* Asegura que la imagen se vea bien */
+    margin-right: var(--spacing-md);
+    border: 3px solid var(--color-primary); /* Borde verde lima en la foto */
+}
+
+.client-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-primary); /* Nombre en color verde lima */
+}
+
+.client-location {
+    font-size: 0.9rem;
+    color: var(--color-text-gray);
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .testimonial-grid {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+    }
+}

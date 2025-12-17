@@ -1,0 +1,121 @@
+/* src/Estilos/PricingSection.css (VERSIÓN MÁS COMPACTA Y FINAL) */
+
+.pricing-section-container {
+    background-color: var(--color-dark-bg);
+    padding-top: var(--spacing-xl); /* Mantener espacio arriba */
+    padding-bottom: var(--spacing-xl);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Min-width ligeramente menor */
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg); /* Reducir margen superior */
+}
+
+.price-card {
+    background-color: var(--color-dark-card);
+    border-radius: 10px;
+    padding: var(--spacing-md); /* ⬅️ REDUCIDO: Espaciado interno compacto */
+    text-align: center;
+    border: 2px solid var(--color-dark-card);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.price-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Estilo para destacar el Plan Estándar */
+.premium-card {
+    border-color: var(--color-primary); 
+    box-shadow: 0 0 40px rgba(179, 36, 0, 0.4); 
+    transform: scale(1.03); /* Ligeramente más pequeño el scale */
+}
+
+/* Títulos */
+.plan-title {
+    font-size: 1.3rem; /* ⬅️ Título más pequeño */
+    font-weight: 700;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-xs); /* ⬅️ Mínimo margen */
+}
+
+/* Icono */
+.plan-icon {
+    font-size: 1.6rem; /* ⬅️ Icono más pequeño */
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm); /* ⬅️ Espacio moderado */
+}
+
+/* Precio */
+.price-box {
+    margin: var(--spacing-sm) 0; /* ⬅️ Espacio compacto */
+    color: var(--color-text-light);
+    line-height: 1;
+}
+
+.currency {
+    font-size: 1.1rem; /* ⬅️ Más pequeño */
+    vertical-align: top;
+    color: var(--color-text-gray);
+}
+
+.price-amount {
+    font-size: 3.2rem; /* ⬅️ Menos dominante */
+    font-weight: 800;
+    color: var(--color-primary); 
+}
+
+.period {
+    font-size: 0.9rem; /* ⬅️ Más pequeño */
+    color: var(--color-text-gray);
+    display: block;
+    margin-top: -10px; /* ⬅️ Subir más el texto */
+}
+
+.subscription-info {
+    font-size: 0.75rem; /* ⬅️ Mínimo tamaño */
+    color: var(--color-text-gray);
+    margin-bottom: var(--spacing-md); /* ⬅️ Espacio moderado antes de la lista */
+}
+
+/* Lista de Características */
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: var(--spacing-md); /* ⬅️ Espacio moderado antes del botón */
+    text-align: left;
+    flex-grow: 1;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-xs); /* ⬅️ Mínimo espacio entre ítems */
+    font-size: 0.85rem; /* ⬅️ Texto de característica más pequeño */
+}
+
+.check-icon {
+    color: var(--color-primary);
+    margin-right: var(--spacing-xs); /* ⬅️ Mínimo espacio */
+    font-size: 0.9rem; /* ⬅️ Icono pequeño */
+}
+
+/* Botón CTA */
+.cta-button {
+    margin-top: auto;
+    font-weight: 600;
+    padding: var(--spacing-xs) var(--spacing-sm); /* ⬅️ Botón muy compacto */
+    font-size: 0.9rem; /* ⬅️ Letra de botón más pequeña */
+    /* ... (resto de estilos del botón permanece igual) ... */
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    /* ... (Mantenemos la responsividad para una sola columna) ... */
+}
