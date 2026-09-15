@@ -9,7 +9,7 @@ function Planes() {
     // Esta será la página principal que alberga las dos secciones
     <div className="planes-page-content">
       <PricingSection />
-      <ServicesSection /> {/* ⬅️ RENDERIZAR LA SECCIÓN DE PRODUCTOS */}
+    
     </div>
   );
 }

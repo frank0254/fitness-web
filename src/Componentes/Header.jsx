@@ -6,7 +6,7 @@ function Header() {
   return (
     <header className="header-container">
       <div className="logo">
-        FRANKLIN FITNESS
+        MAKINA FITNES
       </div>
       <nav className="nav-menu">
         <ul>

@@ -1,21 +1,49 @@
 /* src/Estilos/AboutSection.css */
 
 .about-section-container {
-    /* Usaremos el mismo fondo oscuro del body, solo añadimos padding */
-    padding: var(--spacing-xxl) 0;
+    padding: 0 0 var(--spacing-xxl);
+}
+
+/* ============ BANNER SUPERIOR (full-width) ============ */
+.about-banner {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    text-align: center;
+    padding: var(--spacing-lg) var(--spacing-md);
+    background-color: #000;
+    border-bottom: 2px solid rgba(179, 36, 0, 0.35);
+    margin-bottom: var(--spacing-xxl);
+}
+
+.about-banner-logo {
+    display: block;
+    margin: 0 auto;
+    width: auto;
+    height: 140px;
+    max-width: 90%;
+    object-fit: contain;
+}
+
+.about-banner-slogan {
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    color: var(--color-text-gray);
+    margin-top: var(--spacing-sm);
 }
 
 .about-grid {
     display: grid;
-    grid-template-columns: 1fr 2fr; /* Columna de texto más ancha */
+    grid-template-columns: 1fr 2fr;
     gap: var(--spacing-xxl);
     max-width: var(--max-content-width);
     margin: 0 auto;
     padding: 0 var(--spacing-lg);
-    align-items: center; /* Centrar verticalmente el contenido */
+    align-items: center;
 }
 
-/* Columna de Imagen y CTA */
+/* Columna Izquierda: insignia y CTA */
 .about-image-column {
     display: flex;
     flex-direction: column;
@@ -23,14 +51,28 @@
     text-align: center;
 }
 
-.about-coach-photo {
+/* Insignia hexagonal que reemplaza la foto personal */
+.about-hex-frame {
+    position: relative;
     width: 100%;
-    max-width: 300px; /* Tamaño máximo para la foto */
-    border-radius: 10px;
-    object-fit: cover;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    border: 2px solid var(--color-primary);
+    max-width: 240px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin-bottom: var(--spacing-xl);
+    border: 2px solid rgba(212, 175, 55, 0.5);
+    clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    background: repeating-linear-gradient(135deg, #1a1a1a 0px, #1a1a1a 16px, #141414 16px, #141414 32px);
+}
+
+.about-hex-logo {
+    position: relative;
+    z-index: 2;
+    width: 70%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
 }
 
 .coach-cta-box {
@@ -53,12 +95,10 @@
 }
 
 .about-cta-button {
-    /* Estilo del botón CTA (verde lima) */
     font-size: 1rem;
     padding: var(--spacing-sm) var(--spacing-lg);
     width: 100%;
 }
-
 
 /* Columna de Texto y Filosofía */
 .about-text-column {
@@ -82,7 +122,6 @@
     margin-bottom: var(--spacing-xl);
 }
 
-/* Estilos de las 3 tarjetas de Filosofía */
 .philosophy-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -94,7 +133,7 @@
     background-color: var(--color-dark-card);
     padding: var(--spacing-md);
     border-radius: 5px;
-    border-left: 3px solid var(--color-primary); /* Borde de color */
+    border-left: 3px solid var(--color-primary);
 }
 
 .philosophy-card h4 {
@@ -113,24 +152,176 @@
     font-size: 1.5rem;
 }
 
+/* ============ CARRUSEL DE PROFESORES ============ */
+.teachers-section {
+    max-width: var(--max-content-width);
+    margin: var(--spacing-xxl) auto 0;
+    padding: 0 var(--spacing-lg);
+    text-align: center;
+}
+
+.teachers-eyebrow {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    color: #d4af37;
+    margin-bottom: var(--spacing-xs);
+}
+
+.teachers-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xl);
+}
+
+.teachers-title span {
+    color: var(--color-primary);
+}
+
+.carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+
+.carousel-arrow {
+    background: var(--color-dark-card);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: #d4af37;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.carousel-arrow:hover {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+}
+
+.teacher-card {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    background: var(--color-dark-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 640px;
+    width: 100%;
+    text-align: left;
+}
+
+.teacher-photo {
+    background: repeating-linear-gradient(135deg, #1a1a1a 0px, #1a1a1a 16px, #141414 16px, #141414 32px);
+    background-size: cover;
+    background-position: center;
+    min-height: 260px;
+    border-right: 2px solid var(--color-primary);
+}
+
+.teacher-info {
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.teacher-info .role {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: #d4af37;
+    margin-bottom: 6px;
+}
+
+.teacher-info h3 {
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-light);
+}
+
+.teacher-info p {
+    color: var(--color-text-gray);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: var(--spacing-sm);
+}
+
+.teacher-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.teacher-tags span {
+    background: rgba(179, 36, 0, 0.12);
+    color: var(--color-primary);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(179, 36, 0, 0.3);
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: var(--spacing-md);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+}
+
+.dot.active {
+    background: var(--color-primary);
+}
 
 /* Responsividad */
 @media (max-width: 992px) {
     .about-grid {
-        grid-template-columns: 1fr; /* Una sola columna en móvil */
+        grid-template-columns: 1fr;
         gap: var(--spacing-xl);
     }
     .about-image-column {
-        order: 2; /* Mueve la imagen debajo del texto en móvil */
+        order: 2;
     }
     .about-text-column {
         order: 1;
-        text-align: center; /* Centrar texto en móvil */
+        text-align: center;
     }
     .text-left {
         text-align: center;
     }
     .philosophy-grid {
-        grid-template-columns: 1fr; /* Una tarjeta por fila en móvil */
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-banner-logo { height: 90px; }
+    .teacher-card {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        margin: 0 auto;
+    }
+    .teacher-photo {
+        min-height: 180px;
+        border-right: none;
+        border-bottom: 2px solid var(--color-primary);
     }
 }

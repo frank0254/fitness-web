@@ -46,7 +46,6 @@ function App() {
       <>
         <HeroSection />
         <FeaturesSection /> 
-        <TestimonialsSection /> 
         {/* Eliminamos AboutSection de aquí, ahora es una página separada */}
       </>
     );
