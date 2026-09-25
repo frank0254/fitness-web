@@ -244,6 +244,7 @@
 }
 
 .discipline-box {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -256,11 +257,70 @@
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--color-text-gray);
+  cursor: default;
+  transition: border-color 0.25s, transform 0.25s, background-color 0.25s;
+}
+
+.discipline-box:hover {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.06);
+  transform: translateY(-3px);
 }
 
 .discipline-box svg {
   font-size: 1.3rem;
   color: var(--color-primary);
+}
+
+/* Tooltip descriptivo al hacer hover */
+.discipline-tooltip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  width: 210px;
+  background: #0d0d0d;
+  border: 1px solid #d4af37;
+  clip-path: polygon(4% 0%, 100% 0%, 96% 100%, 0% 100%);
+  padding: 14px 16px 12px;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 10;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.discipline-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 7px solid transparent;
+  border-top-color: #d4af37;
+}
+
+.discipline-tooltip .tt-title {
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  color: #d4af37;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.discipline-tooltip .tt-text {
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #cfcfcf;
+}
+
+.discipline-box:hover .discipline-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
 }
 
 /* ============ FRANJA DE BENEFICIOS ============ */
@@ -354,4 +414,5 @@
   .banner-logo { height: 110px; }
   .promo-title { font-size: 1.2rem; }
   .price-amount { font-size: 1.6rem; }
+  .discipline-tooltip { width: 160px; font-size: 0.7rem; }
 }

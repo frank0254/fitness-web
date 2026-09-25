@@ -11,7 +11,7 @@ function Footer() {
       <div className="section-container footer-content">
 
         <div className="footer-column brand-info">
-          <h3 className="footer-logo">MAKINA <span>FITNESS</span></h3>
+          <h3 className="footer-logo">MAKINA FITNESS</h3>
           <p className="footer-text">
             Más que un gimnasio, es un estilo de vida. Disciplina, fuerza y resultados en el corazón del Microcentro.
           </p>

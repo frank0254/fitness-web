@@ -1,18 +1,26 @@
-// src/App.jsx (VERSIÓN FINAL CON RUTAS SEPARADAS)
+// src/App.jsx (VERSIÓN FINAL: AUTH + DASHBOARD + PANEL ADMIN)
 import React, { useState, useEffect } from 'react';
 import Header from './Componentes/Header';
 import HeroSection from './Componentes/HeroSection';
 import FeaturesSection from './Componentes/FeaturesSection';
 import TestimonialsSection from './Componentes/TestimonialsSection';
 import Footer from './Componentes/Footer';
-import AboutSection from './Componentes/AboutSection'; // MANTENEMOS la importación si la quieres usar en Home
+import AboutSection from './Componentes/AboutSection';
 
-// Importamos las páginas separadas
-import Contacto from './Paginas/Contacto'; 
-import AcercaDe from './Paginas/AcercaDe'; // ⬅️ ¡IMPORTAMOS LA NUEVA PÁGINA!
-import Planes from './Paginas/Planes'; // ⬅️ NUEVA IMPORTACIÓN
+// Auth
+import { AuthProvider } from './context/AuthContext';
+import Login from './Componentes/Login';
+import Registro from './Componentes/Registro';
+import RutaProtegida from './Componentes/RutaProtegida';
+import PanelAdmin from './Componentes/PanelAdmin';
+import Dashboard from './Componentes/Dashboard';
 
-function App() {
+// Páginas separadas
+import Contacto from './Paginas/Contacto';
+import AcercaDe from './Paginas/AcercaDe';
+import Planes from './Paginas/Planes';
+
+function AppContenido() {
   const [currentPage, setCurrentPage] = useState(window.location.hash || '#/inicio');
 
   useEffect(() => {
@@ -27,31 +35,46 @@ function App() {
     };
   }, []);
 
-  // Función para renderizar la página
   const renderPage = () => {
-    // RENDERIZAR PÁGINAS SEPARADAS
     if (currentPage.startsWith('#/contacto')) {
       return <Contacto />;
     }
-    if (currentPage.startsWith('#/acerca-de')) { // ⬅️ NUEVA RUTA
+    if (currentPage.startsWith('#/acerca-de')) {
       return <AcercaDe />;
     }
-
-    if (currentPage.startsWith('#/planes')) { // ⬅️ NUEVA CONDICIÓN
+    if (currentPage.startsWith('#/planes')) {
       return <Planes />;
     }
-    
+    if (currentPage.startsWith('#/login')) {
+      return <Login />;
+    }
+    if (currentPage.startsWith('#/registro')) {
+      return <Registro />;
+    }
+    if (currentPage.startsWith('#/dashboard')) {
+      return (
+        <RutaProtegida>
+          <Dashboard />
+        </RutaProtegida>
+      );
+    }
+    if (currentPage.startsWith('#/admin')) {
+      return (
+        <RutaProtegida soloAdmin>
+          <PanelAdmin />
+        </RutaProtegida>
+      );
+    }
+
     // RENDERIZAR PÁGINA DE INICIO (HOME) por defecto o con #/inicio
     return (
       <>
         <HeroSection />
-        <FeaturesSection /> 
-        {/* Eliminamos AboutSection de aquí, ahora es una página separada */}
+        <FeaturesSection />
       </>
     );
   };
 
-  // ... (el resto del App.jsx sigue igual)
   return (
     <div className="app-main-content">
       <Header />
@@ -60,6 +83,14 @@ function App() {
       </main>
       <Footer />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppContenido />
+    </AuthProvider>
   );
 }
 

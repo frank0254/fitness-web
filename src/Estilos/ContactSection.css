@@ -1,210 +1,226 @@
 /* src/Estilos/ContactSection.css */
 
 .contact-section {
-    background-color: var(--color-dark-bg);
-    text-align: center;
-    padding: var(--spacing-xxl) 0;
-  }
-  
-  .contact-hero-title {
-    font-size: 2rem;
-    margin-bottom: var(--spacing-xl);
-  }
-  
-  .contact-hero-title span {
-    color: var(--color-primary);
-  }
-  
-  /* Contenedor principal de 2 columnas */
+  background-color: var(--color-dark-bg);
+  text-align: center;
+  padding: var(--spacing-xxl) 0;
+}
+
+.contact-hero-title {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-xl);
+}
+
+.contact-hero-title span {
+  color: var(--color-primary);
+}
+
+/* Contenedor principal de 2 columnas */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--spacing-lg);
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+  padding: 0 var(--spacing-lg);
+}
+
+/* ============ TARJETA DE MARCA ============ */
+.contact-brand-card {
+  background-color: var(--color-dark-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-hex-frame {
+  position: relative;
+  width: 130px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-md);
+  border: 2px solid rgba(212, 175, 55, 0.5);
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  background: repeating-linear-gradient(135deg, #1a1a1a 0px, #1a1a1a 16px, #141414 16px, #141414 32px);
+}
+
+.contact-hex-logo {
+  position: relative;
+  z-index: 2;
+  width: 72%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+}
+
+.brand-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+}
+
+.brand-card-title span {
+  color: var(--color-primary);
+}
+
+.brand-card-desc {
+  color: var(--color-text-gray);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: var(--spacing-lg);
+}
+
+.whatsapp-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #1ea952;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  padding: 13px 22px;
+  border-radius: 6px;
+  width: 100%;
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.85rem;
+  transition: background-color 0.25s;
+}
+
+.whatsapp-cta:hover {
+  background-color: #178a41;
+}
+
+.response-note {
+  font-size: 0.72rem;
+  color: var(--color-text-gray);
+  letter-spacing: 1px;
+  margin-bottom: var(--spacing-lg);
+}
+
+.brand-social {
+  display: flex;
+  gap: 12px;
+}
+
+.brand-social a {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 50%;
+  color: #d4af37;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.brand-social a:hover {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* ============ HORARIOS + UBICACIÓN ============ */
+.contact-info-container {
+  background-color: var(--color-dark-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+.contact-info-container h3 {
+  color: var(--color-text-light);
+  margin-top: 0;
+  margin-bottom: var(--spacing-xs);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.contact-info-container > p {
+  color: var(--color-text-gray);
+  font-size: 0.85rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.schedule-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--spacing-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.schedule-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.schedule-list .day {
+  color: var(--color-text-light);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.schedule-list .hours {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.schedule-list .hours.closed {
+  color: var(--color-text-gray);
+}
+
+.location-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.location-icon {
+  color: var(--color-primary);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.map-embed {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.map-embed iframe {
+  width: 100%;
+  height: 220px;
+  border: 0;
+  display: block;
+  filter: grayscale(0.3) invert(0.92) contrast(0.9);
+}
+
+/* Responsividad */
+@media (max-width: 900px) {
   .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: var(--spacing-lg);
-    max-width: 1100px;
-    margin: 0 auto;
-    text-align: left;
-    padding: 0 var(--spacing-lg);
+    grid-template-columns: 1fr;
   }
-  
-  /* ============ TARJETA DE MARCA ============ */
   .contact-brand-card {
-    background-color: var(--color-dark-card);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    padding: var(--spacing-xl) var(--spacing-lg);
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    order: 2;
   }
-  
-  .contact-hex-frame {
-    position: relative;
-    width: 130px;
-    aspect-ratio: 1 / 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: var(--spacing-md);
-    border: 2px solid rgba(212, 175, 55, 0.5);
-    clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
-    background: repeating-linear-gradient(135deg, #1a1a1a 0px, #1a1a1a 16px, #141414 16px, #141414 32px);
+  .contact-info-container {
+    order: 1;
   }
-  
-  .contact-hex-logo {
-    position: relative;
-    z-index: 2;
-    width: 72%;
-    height: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
-  }
-  
-  .brand-card-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: var(--spacing-xs);
-  }
-  
-  .brand-card-title span {
-    color: var(--color-primary);
-  }
-  
-  .brand-card-desc {
-    color: var(--color-text-gray);
-    font-size: 0.9rem;
-    line-height: 1.6;
-    margin-bottom: var(--spacing-lg);
-  }
-  
-  .whatsapp-cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background-color: #1ea952;
-    color: #fff;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    text-decoration: none;
-    padding: 13px 22px;
-    border-radius: 6px;
-    width: 100%;
-    margin-bottom: var(--spacing-sm);
-    font-size: 0.85rem;
-    transition: background-color 0.25s;
-  }
-  
-  .whatsapp-cta:hover {
-    background-color: #178a41;
-  }
-  
-  .response-note {
-    font-size: 0.72rem;
-    color: var(--color-text-gray);
-    letter-spacing: 1px;
-    margin-bottom: var(--spacing-lg);
-  }
-  
-  .brand-social {
-    display: flex;
-    gap: 12px;
-  }
-  
-  .brand-social a {
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    border-radius: 50%;
-    color: #d4af37;
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
-  }
-  
-  .brand-social a:hover {
-    background-color: var(--color-primary);
-    color: #fff;
-    border-color: var(--color-primary);
-  }
-  
-  /* ============ FORMULARIO ============ */
-  .contact-form-container {
-    background-color: var(--color-dark-card);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    padding: var(--spacing-xl) var(--spacing-lg);
-  }
-  
-  .contact-form-container h3 {
-    color: var(--color-text-light);
-    margin-top: 0;
-    margin-bottom: var(--spacing-xs);
-    font-size: 1.25rem;
-    font-weight: 700;
-  }
-  
-  .contact-form-container > p {
-    color: var(--color-text-gray);
-    font-size: 0.85rem;
-    margin-bottom: var(--spacing-lg);
-  }
-  
-  .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
-  }
-  
-  .contact-form input,
-  .contact-form textarea {
-    background-color: var(--color-dark-bg);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: var(--spacing-md);
-    border-radius: 6px;
-    color: var(--color-text-light);
-    font-size: 0.9rem;
-    font-family: inherit;
-    transition: border-color 0.3s ease;
-  }
-  
-  .contact-form input:focus,
-  .contact-form textarea:focus {
-    outline: none;
-    border-color: var(--color-primary);
-  }
-  
-  .form-submit-button {
-    background-color: var(--color-primary);
-    color: #fff;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    font-size: 0.85rem;
-    padding: var(--spacing-md);
-    border: none;
-    clip-path: polygon(4% 0%, 100% 0%, 96% 100%, 0% 100%);
-    cursor: pointer;
-    margin-top: 4px;
-    transition: opacity 0.25s;
-  }
-  
-  .form-submit-button:hover {
-    opacity: 0.9;
-  }
-  
-  /* Responsividad */
-  @media (max-width: 900px) {
-    .contact-grid {
-      grid-template-columns: 1fr;
-    }
-    .contact-brand-card {
-      order: 2;
-    }
-    .contact-form-container {
-      order: 1;
-    }
-  }
+}

@@ -12,6 +12,15 @@ import { faWhatsapp, faInstagram } from '@fortawesome/free-brands-svg-icons';
 
 import makinaLogo from '../Assets/images/logo.jpeg';
 
+const disciplinas = [
+  { icon: faFire, label: 'HIIT', text: 'Entrenamiento por intervalos de alta intensidad. Quemá calorías y mejorá tu resistencia en poco tiempo.' },
+  { icon: faHeartPulse, label: 'BOX', text: 'Técnica de boxeo, golpes y desplazamientos. Trabaja fuerza, reflejos y coordinación.' },
+  { icon: faHeartPulse, label: 'KICK BOXING', text: 'Combina golpes de boxeo con patadas. Alta exigencia física y gran liberación de estrés.' },
+  { icon: faDumbbell, label: 'FUNCIONAL', text: 'Movimientos multiarticulares que mejoran tu fuerza, equilibrio y movilidad para el día a día.' },
+  { icon: faDumbbell, label: 'CORE / GAP', text: 'Fortalece el centro del cuerpo (abdomen, glúteos, piernas), mejora postura y estabilidad.' },
+  { icon: faDumbbell, label: 'MUSCULACIÓN', text: 'Entrenamiento con pesas orientado a ganar masa muscular, fuerza y definición.' },
+];
+
 function PricingSection() {
   return (
     <section className="pricing-section">
@@ -123,35 +132,23 @@ function PricingSection() {
       <div className="disciplines-strip">
         <h3>NUESTRAS DISCIPLINAS</h3>
         <div className="disciplines-icons">
-          <div className="discipline-box">
-            <FontAwesomeIcon icon={faFire} />
-            <span>HIIT</span>
-          </div>
-          <div className="discipline-box">
-            <FontAwesomeIcon icon={faHeartPulse} />
-            <span>BOX</span>
-          </div>
-          <div className="discipline-box">
-            <FontAwesomeIcon icon={faHeartPulse} />
-            <span>KICK BOXING</span>
-          </div>
-          <div className="discipline-box">
-            <FontAwesomeIcon icon={faDumbbell} />
-            <span>FUNCIONAL</span>
-          </div>
-          <div className="discipline-box">
-            <FontAwesomeIcon icon={faDumbbell} />
-            <span>CORE / GAP</span>
-          </div>
-          <div className="discipline-box">
-            <FontAwesomeIcon icon={faDumbbell} />
-            <span>MUSCULACIÓN</span>
-          </div>
+          {disciplinas.map((d, i) => (
+            <div className="discipline-box" key={i}>
+              <FontAwesomeIcon icon={d.icon} />
+              <span>{d.label}</span>
+              <div className="discipline-tooltip">
+                <span className="tt-title">{d.label}</span>
+                <span className="tt-text">{d.text}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
       {/* Franja de beneficios */}
-      <div className="flyer-footer-info">
+
+       {/* Promo + contacto */}
+       <div className="flyer-footer-info">
         <div className="promo-banner">
           <p className="promo-title">CLASE DE PRUEBA</p>
           <p className="promo-subtitle">¡VIVÍ LA EXPERIENCIA MAKINA!</p>
@@ -176,7 +173,9 @@ function PricingSection() {
             <span>RESULTADOS</span>
           </div>
         </div>
-      </div>        
+      </div>
+
+     
       </div>
 
     </section>

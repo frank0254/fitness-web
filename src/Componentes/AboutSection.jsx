@@ -12,8 +12,6 @@ import makinaLogo from '../Assets/images/logo.jpeg';
 
 // Fotos de los profesores: reemplazá cada import cuando tengas las tuyas
 import fotoIvan from '../Assets/images/entrenador.jpeg';
-import fotoProfe2 from '../Assets/images/entrenador2.jfif';
-import fotoProfe3 from '../Assets/images/entrenador3.jfif';
 
 const PhilosophyCard = ({ icon, title, text }) => (
   <div className="philosophy-card">
@@ -27,24 +25,10 @@ const profesores = [
   {
     role: 'HEAD COACH',
     name: 'Iván Alexander',
-    bio: 'Especialista en fuerza y acondicionamiento, con años de experiencia guiando transformaciones reales dentro y fuera del ring.',
+    bio: 'Entrenador personal con mas de 10 años de experiencia en preparacion fisica, nutriciondeportiva y optimización del rendimiento en atletas de alto nivel. Especializado en musculacion, acondicionamiento funcional y artes marciales, defensa personal. Me destaco por mi enfoque proactivo, estructurado y orientado a resultados, diseñando programas integrales que combinan técnica, educación nutricional y motivación constante.',
     tags: ['Box', 'Kick Boxing', 'Funcional','Musculación'],
     photo: fotoIvan,
-  },
-  {
-    role: ' COACH',
-    name: 'Sara Connor',
-    bio: 'Se especializa en HIIT y trabajo de core, enfocada en técnica y prevención de lesiones para cada alumno.',
-    tags: ['HIIT', 'Core / GAP'],
-    photo: fotoProfe2,
-  },
-  {
-    role: 'MUSCULACION COACH',
-    name: 'CONOR MACGREGOR',
-    bio: 'A cargo de los planes de musculación personalizados y el seguimiento de progreso semanal.',
-    tags: ['Musculación', 'Personalizados'],
-    photo: fotoProfe3,
-  },
+  }
 ];
 
 function TeachersCarousel() {
@@ -58,7 +42,7 @@ function TeachersCarousel() {
   return (
     <div className="teachers-section">
       <span className="teachers-eyebrow">EL EQUIPO MAKINA</span>
-      <h2 className="teachers-title">CONOCÉ A NUESTROS <span>PROFESORES</span></h2>
+      <h2 className="teachers-title">Coach</h2>
 
       <div className="carousel">
         <button className="carousel-arrow" onClick={prev} aria-label="Anterior">
@@ -127,11 +111,11 @@ function AboutSection() {
           <h2 className="section-title text-left">NUESTRA HISTORIA Y MISIÓN</h2>
 
           <p className="about-subtitle">
-            Más que un gimnasio, es un estilo de vida.
+            Makina no es solo un estado fisico, es un estado mental.
           </p>
 
           <p className="about-main-text">
-            Gimbox Makina nació en el corazón del Microcentro con una idea simple entrenar en serio,
+            Makina nació en el corazón del Microcentro con una idea simple entrenar en serio,
             sin vueltas ni promesas vacías. Un espacio pensado para quienes buscan disciplina real,
             resultados medibles y una comunidad que empuja para adelante. Combinamos HIIT, box, kick
             boxing, funcional y musculación con seguimiento personalizado, porque no creemos en las

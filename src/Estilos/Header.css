@@ -86,3 +86,20 @@
         max-width: 150px; /* Para que no sea demasiado grande */
     }
 }
+
+.header-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .logout-link {
+    color: var(--color-text-gray);
+    font-size: 0.8rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  
+  .logout-link:hover {
+    color: var(--color-text-light);
+  }

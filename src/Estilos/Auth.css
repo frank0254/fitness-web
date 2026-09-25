@@ -1,0 +1,135 @@
+/* src/Estilos/Auth.css */
+
+.auth-section {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+  background-color: var(--color-dark-bg);
+}
+
+.auth-card {
+  background-color: var(--color-dark-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-logo {
+  display: block;
+  margin: 0 auto var(--spacing-md);
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+.auth-tabs {
+  display: flex;
+  margin-bottom: var(--spacing-lg);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.auth-tab {
+  flex: 1;
+  background-color: #0d0d0d;
+  color: var(--color-text-gray);
+  border: none;
+  padding: 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form input,
+.auth-form select {
+  background-color: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-text-light);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.auth-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.auth-submit {
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  padding: 13px;
+  margin-top: 6px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: opacity 0.25s;
+}
+
+.auth-submit:hover {
+  opacity: 0.9;
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  background-color: rgba(179, 36, 0, 0.15);
+  border: 1px solid rgba(179, 36, 0, 0.4);
+  color: #ff8a6b;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.auth-forgot-link {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--color-text-gray);
+  font-size: 0.8rem;
+  text-align: center;
+  margin-top: var(--spacing-md);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.auth-forgot-link:hover {
+  color: var(--color-text-light);
+}
